@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Expense & Budget Tracker</title>
+        <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+    </head>
+    <body>
+        <div class ="container">
+            <h1>Personal Expense &amp; Budget Tracker</h1>
+            <section class="summary-grid">
+                <div class="card">
+                    <span>Balance</span>
+                    <strong id="balance-val">0.00</strong>
+                </div>
+                <div class="card">
+                    <span>Income</span>
+                    <strong id="income-val">0.00</strong>
+                </div>
+                <div class="card">
+                    <span>Expenses</span>
+                    <strong id="expense-val">0.00</strong>
+                </div>
+            </section>
+            <section class="card budget-card">
+                <div class ="budget-header">
+                    <div>
+                        <h2>Monthly Budget</h2>
+                        <p id="budget-text">Loading budget...</p>
+                    </div>
+                    <form id="budget-form">
+                        <input type="number" id="budget-input" step="0.01" min="1" placeholder="Budget limit" required />
+                        <button type="submit">Save Budget</button>
+                    </form>
+                </div>
+                <div class="budget-progress">
+                    <div id="budget-bar" class="progress-fill"></div>
+                    </div>
+                    <p id="budget-alert" class="budget-alert"></p>
+            </section>
+            <section class="card">
+                <h2>Add Transaction</h2>
+                <form id="tx-form">
+                    <input type="text" id="tx-title" placeholder="Title (e.g. Coffee)" required />
+                    <input type="number" id="tx-amount" step="0.01" min="0.01" placeholder="Amount" required />
+                    <select id="tx-type">
+                        <option value="expense">Expense</option>
+                        <option value="income">Income</option>
+                    </select>
+                    <select id="tx-category">
+                        <option value="Food">Food</option>
+                        <option value="Transport">Transport</option>
+                        <option value="Bills">Bills</option>
+                        <option value="Shopping">Shopping</option>
+                        <option value="Salary">Salary</option>
+                        <option value="Other">Other</option>
+                    </select>
+                    <input type="date" id="tx-date" required />
+                    <button type="submit">Add Transaction</button>
+                </form>
+            </section>
+
+            <section class="card">
+                <h2>Transaction History</h2>
+                <ul id="tx-list"></ul>
+            </section>
+            <footer class="footer">
+                Made with &hearts; by Deshna
+            </footer>
+        </div>
+        <script src="{{ url_for('static', filename='app.js') }}"></script>
+    </body>
+</html>
